@@ -37,7 +37,7 @@ A gamified productivity app that strengthens willpower and self-control. Combine
 ```
 FocusClinic/
 ├── core/
-│   ├── domain/       # Pure Kotlin — entities, value objects, rules, use cases, ports
+│   ├── domain/       # Pure Kotlin - entities, value objects, rules, use cases, ports
 │   └── data/         # SQLDelight schema and migrations, repositories, drivers
 ├── composeApp/       # UI, ViewModels, DI, navigation, platform adapters (expect/actual)
 │   ├── src/commonMain/
@@ -58,9 +58,9 @@ FocusClinic/
      └──────────▶ :core:data ─────┘
 ```
 
-- **`:core:domain`** — pure Kotlin: entities and value objects, reward/multiplier/streak rules, use cases, and repository ports. Targets JVM and iOS.
-- **`:core:data`** — SQLDelight database `FocusClinicDatabase` (schema in `.sq` files, migrations in `1.sqm`), repository implementations and mappers, Android and iOS drivers.
-- **`:composeApp`** — Compose Multiplatform UI with MVI state/intent/ViewModels, Koin DI modules (`app/di`), Decompose navigation, and `expect`/`actual` adapters for lifecycle, notifications and haptics.
+- **`:core:domain`** - pure Kotlin: entities and value objects, reward/multiplier/streak rules, use cases, and repository ports. Targets JVM and iOS.
+- **`:core:data`** - SQLDelight database `FocusClinicDatabase` (schema in `.sq` files, migrations in `1.sqm`), repository implementations and mappers, Android and iOS drivers.
+- **`:composeApp`** - Compose Multiplatform UI with MVI state/intent/ViewModels, Koin DI modules (`app/di`), Decompose navigation, and `expect`/`actual` adapters for lifecycle, notifications and haptics.
 
 ## Prerequisites
 
