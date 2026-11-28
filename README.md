@@ -37,15 +37,30 @@ A gamified productivity app that strengthens willpower and self-control. Combine
 ```
 FocusClinic/
 ├── core/
-│   ├── domain/       # Pure Kotlin — entities, value objects, use cases, ports
-│   └── data/         # SQLDelight, repository implementations, mappers
-├── composeApp/       # UI, ViewModels, DI, platform adapters (expect/actual)
-│   ├── commonMain/   # Shared UI, components, string resources
-│   ├── androidMain/  # Android: ForegroundService, WakeLock, haptics, notifications
-│   └── iosMain/      # iOS: UNUserNotificationCenter, UIImpactFeedbackGenerator
-├── androidApp/       # Android entry point
-└── iosApp/           # iOS entry point
+│   ├── domain/       # Pure Kotlin — entities, value objects, rules, use cases, ports
+│   └── data/         # SQLDelight schema and migrations, repositories, drivers
+├── composeApp/       # UI, ViewModels, DI, navigation, platform adapters (expect/actual)
+│   ├── src/commonMain/
+│   ├── src/androidMain/
+│   └── src/iosMain/
+├── gradle/           # Version catalog (libs.versions.toml) and wrapper
+├── build.gradle.kts
+└── settings.gradle.kts
 ```
+
+## Architecture
+
+`settings.gradle.kts` declares three Gradle modules. Dependencies point inwards: the domain module has no project dependencies, the data module implements its ports, and the app module wires both together.
+
+```
+:composeApp ──────────────▶ :core:domain
+     │                            ▲
+     └──────────▶ :core:data ─────┘
+```
+
+- **`:core:domain`** — pure Kotlin: entities and value objects, reward/multiplier/streak rules, use cases, and repository ports. Targets JVM and iOS.
+- **`:core:data`** — SQLDelight database `FocusClinicDatabase` (schema in `.sq` files, migrations in `1.sqm`), repository implementations and mappers, Android and iOS drivers.
+- **`:composeApp`** — Compose Multiplatform UI with MVI state/intent/ViewModels, Koin DI modules (`app/di`), Decompose navigation, and `expect`/`actual` adapters for lifecycle, notifications and haptics.
 
 ## Prerequisites
 
@@ -67,9 +82,7 @@ FocusClinic/
 
 ### iOS
 
-Open the `iosApp/iosApp.xcodeproj` in Xcode and run on a simulator or device.
-
-Alternatively, build the shared framework:
+Build the shared framework:
 
 ```bash
 ./gradlew :composeApp:linkDebugFrameworkIosSimulatorArm64
@@ -94,3 +107,9 @@ Alternatively, build the shared framework:
 - [`CLAUDE.md`](CLAUDE.md) — Engineering standards and project rules
 - [`CHANGELOG.md`](CHANGELOG.md) — Change log
 - [`roadmap.md`](roadmap.md) — Project milestones and upcoming work
+
+## License
+
+Released under the MIT License. See [`LICENSE`](LICENSE) for the full text.
+
+Copyright (c) 2026 Ahmet Abdullah Gultekin
